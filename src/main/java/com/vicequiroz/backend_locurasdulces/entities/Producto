@@ -1,0 +1,27 @@
+package com.locurasdulces.entities;
+
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import jakarta.persistence.*;
+import lombok.*;
+
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Entity
+public class Producto {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String nombre;
+    private String descripcion;
+    private Long precio;
+    private String foto;
+    private Boolean destacado;
+
+    @ManyToOne
+    @JoinColumn(name = "categoria_id")
+    @JsonBackReference
+    private Categoria categoria;
+}
