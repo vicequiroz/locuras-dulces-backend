@@ -1,4 +1,4 @@
-package com.locurasdulces.entities;
+package com.vicequiroz.backend_locurasdulces.entities;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;

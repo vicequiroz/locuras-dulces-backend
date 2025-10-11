@@ -1,4 +1,4 @@
-package com.locurasdulces.entities;
+package com.vicequiroz.backend_locurasdulces.entities;
 
 import jakarta.persistence.*;
 import lombok.*;
@@ -10,6 +10,7 @@ import java.util.List;
 @AllArgsConstructor
 @Entity
 public class Categoria {
+
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

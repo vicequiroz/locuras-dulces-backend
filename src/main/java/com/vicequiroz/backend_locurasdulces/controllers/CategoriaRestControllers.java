@@ -11,7 +11,7 @@ import java.util.List;
 @CrossOrigin(origins = "http://localhost:5173")
 @RestController
 @RequestMapping("/api/categorias")
-public class CategoriaRestController {
+public class CategoriaRestControllers {
 
     @Autowired
     private CategoriaServices categoriaServices;

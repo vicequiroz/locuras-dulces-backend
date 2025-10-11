@@ -7,4 +7,3 @@ import java.util.List;
 public interface ProductoRepositories extends CrudRepository<Producto, Long> {
     List<Producto> findByDestacadoTrue();
 }
-
