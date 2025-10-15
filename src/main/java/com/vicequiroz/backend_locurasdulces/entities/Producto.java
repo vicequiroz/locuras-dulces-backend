@@ -1,6 +1,6 @@
 package com.vicequiroz.backend_locurasdulces.entities;
 
-import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -22,6 +22,6 @@ public class Producto {
 
     @ManyToOne
     @JoinColumn(name = "categoria_id")
-    @JsonBackReference
+    @JsonIgnoreProperties("productos") // permite enviar la categoría al frontend
     private Categoria categoria;
 }

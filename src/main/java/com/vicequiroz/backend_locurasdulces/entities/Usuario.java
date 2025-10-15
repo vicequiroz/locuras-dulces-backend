@@ -23,7 +23,6 @@ public class Usuario {
     private String direccion;
     private String region;
     private String comuna;
-
     @Column(name = "fecha_nacimiento")
     private LocalDate fechaNacimiento;
 
@@ -31,4 +30,5 @@ public class Usuario {
     private LocalDateTime fechaRegistro = LocalDateTime.now();
 
     private Boolean activo = true;
+    private String rol = "USER";
 }

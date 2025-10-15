@@ -1,6 +1,7 @@
 package com.vicequiroz.backend_locurasdulces.controllers;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import com.vicequiroz.backend_locurasdulces.entities.Usuario;
@@ -22,6 +23,20 @@ public ResponseEntity<?> registrarUsuario(@RequestBody Usuario usuario) {
     }
     Usuario savedUser = usuarioRepository.save(usuario);
     return ResponseEntity.ok(savedUser);
+}
+
+@PostMapping("/login")
+public ResponseEntity<?> login(@RequestBody Usuario loginData) {
+    Usuario usuario = usuarioRepository.findByCorreoAndContrasena(
+        loginData.getCorreo(), loginData.getContrasena()
+    );
+
+    if (usuario == null) {
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                             .body("Correo o contraseña incorrectos");
+    }
+
+    return ResponseEntity.ok(usuario);
 }
 
 }
