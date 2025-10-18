@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.*;
 import com.vicequiroz.backend_locurasdulces.entities.Usuario;
 import com.vicequiroz.backend_locurasdulces.repositories.UsuarioRepository;
 
-import java.util.List;
+
 @RestController
 @RequestMapping("/api/usuarios")
 @CrossOrigin(origins = "http://localhost:5173")

@@ -3,10 +3,18 @@ package com.vicequiroz.backend_locurasdulces.controllers;
 import com.vicequiroz.backend_locurasdulces.entities.Producto;
 import com.vicequiroz.backend_locurasdulces.services.ProductoServices;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.util.List;
+import java.util.UUID;
 
 @CrossOrigin(origins = "http://localhost:5173")
 @RestController
@@ -51,4 +59,30 @@ public class ProductoRestControllers {
         Producto producto = productoServices.actualizar(id, productoActualizado);
         return ResponseEntity.ok(producto);
     }
+
+      
+    @PatchMapping("/{id}/desactivar")
+    public ResponseEntity<Producto> desactivar(@PathVariable Long id) {
+        return ResponseEntity.ok(productoServices.desactivar(id));
+    }
+
+    @PostMapping("/upload")
+    public ResponseEntity<String> subirImagen(@RequestParam("file") MultipartFile file) {
+        if (file.isEmpty()) {
+            return ResponseEntity.badRequest().body("Archivo vacío");
+        }
+
+        try {
+            String nombreArchivo = UUID.randomUUID() + "_" + file.getOriginalFilename();
+            Path rutaArchivo = Paths.get("uploads").resolve(nombreArchivo).toAbsolutePath();
+            Files.copy(file.getInputStream(), rutaArchivo, StandardCopyOption.REPLACE_EXISTING);
+
+            String url = "http://localhost:8080/uploads/" + nombreArchivo;
+            return ResponseEntity.ok(url);
+
+        } catch (IOException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Error al subir imagen");
+        }
+    }
+
 }

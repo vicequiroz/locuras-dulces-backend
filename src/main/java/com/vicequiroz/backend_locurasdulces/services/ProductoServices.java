@@ -11,4 +11,6 @@ public interface ProductoServices {
     void eliminar(Long id);
     Producto actualizar(Long id, Producto productoActualizado);
     List<Producto> listarDestacados();
+    Producto desactivar(Long id);
+
 }

@@ -19,6 +19,8 @@ public class Producto {
     private Long precio;
     private String foto;
     private Boolean destacado;
+    private Boolean activo = true;
+    private Integer stock;
 
     @ManyToOne
     @JoinColumn(name = "categoria_id")

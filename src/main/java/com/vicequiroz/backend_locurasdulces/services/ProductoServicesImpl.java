@@ -43,6 +43,7 @@ public class ProductoServicesImpl implements ProductoServices {
         existente.setNombre(productoActualizado.getNombre());
         existente.setDescripcion(productoActualizado.getDescripcion());
         existente.setPrecio(productoActualizado.getPrecio());
+        existente.setStock(productoActualizado.getStock());
         existente.setFoto(productoActualizado.getFoto());
         existente.setDestacado(productoActualizado.getDestacado());
         existente.setCategoria(productoActualizado.getCategoria());
@@ -53,4 +54,12 @@ public class ProductoServicesImpl implements ProductoServices {
     public List<Producto> listarDestacados() {
         return productoRepositories.findByDestacadoTrue();
     }
+
+    @Override
+    public Producto desactivar(Long id){
+        Producto producto = obtenerId(id);
+        producto.setActivo(false);
+        return productoRepositories.save(producto);
+    }
+
 }
