@@ -76,19 +76,23 @@ public class UsuarioRestController {
 
     // ✅ Login con encriptación
     @PostMapping("/login")
-    public ResponseEntity<?> login(@RequestBody Usuario loginData) {
-        Usuario usuario = usuarioServices.buscarPorCorreo(loginData.getCorreo());
+public ResponseEntity<?> login(@RequestBody Usuario loginData) {
+    // Buscar usuario por correo
+    Usuario usuario = usuarioServices.buscarPorCorreo(loginData.getCorreo());
 
-        if (usuario == null || !usuario.getActivo()) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                                 .body("Usuario no encontrado o desactivado");
-        }
-
-        if (!passwordEncoder.matches(loginData.getContrasena(), usuario.getContrasena())) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                                 .body("Correo o contraseña incorrectos");
-        }
-
-        return ResponseEntity.ok(usuario);
+    // Verificar si existe y está activo
+    if (usuario == null || Boolean.FALSE.equals(usuario.getActivo())) {
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                             .body("Usuario no encontrado o desactivado");
     }
+
+    // Verificar contraseña
+    if (!passwordEncoder.matches(loginData.getContrasena(), usuario.getContrasena())) {
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                             .body("Correo o contraseña incorrectos");
+    }
+
+    // Retornar usuario
+    return ResponseEntity.ok(usuario);
+}
 }
