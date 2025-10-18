@@ -1,9 +1,9 @@
 package com.vicequiroz.backend_locurasdulces.repositories;
 
-import org.springframework.data.jpa.repository.JpaRepository;
 import com.vicequiroz.backend_locurasdulces.entities.Usuario;
+import org.springframework.data.repository.CrudRepository;
 
-public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
-    Usuario findByCorreoAndContrasena(String correo, String contrasena);
+public interface UsuarioRepository extends CrudRepository<Usuario, Long> {
     boolean existsByCorreo(String correo);
+    Usuario findByCorreo(String correo);
 }
