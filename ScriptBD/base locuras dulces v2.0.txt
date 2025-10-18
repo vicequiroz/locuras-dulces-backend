@@ -1,0 +1,33 @@
+-- 📁 Crear categorías
+INSERT INTO categoria (nombre) VALUES
+('Snacks y Sufles'),
+('Chocolates y Alfajores'),
+('Dulces y Caramelos Tradicionales'),
+('Chicles y Gomitas');
+
+-- 🍬 Crear productos con stock, imagen completa y activo
+INSERT INTO producto (nombre, precio, stock, foto, descripcion, destacado, activo, categoria_id) VALUES
+('Sufles Papa', 1700, 25, 'http://localhost:8080/uploads/sufles papa.jpg', 'Bolsa de sufles sabor papa 200gr.', false, true, 1),
+('Sufles Queso', 1700, 30, 'http://localhost:8080/uploads/sufles queso 200 grs.jpg', 'Bolsa de sufles sabor queso 200gr.', false, true, 1),
+('Doritos', 1900, 20, 'http://localhost:8080/uploads/doritos 200gr.png', 'Bolsa de Doritos 200gr sabor queso intenso.', false, true, 1),
+('Lays', 1900, 15, 'http://localhost:8080/uploads/Lays .jpg', 'Bolsa de papas fritas Lays 200gr.', false, true, 1),
+('De Todito Original', 2000, 10, 'http://localhost:8080/uploads/de todito snackMix.webp', 'Mix de snacks De Todito 200gr.', true, true, 1),
+('Gatolate 200gr', 2000, 18, 'http://localhost:8080/uploads/gatolate.webp', 'Snack Gatolate sabor chocolate 200gr.', true, true, 1),
+('Alfajor Panchito', 4990, 12, 'http://localhost:8080/uploads/panchito.png', 'Pack de alfajores Panchito rellenos con manjar y cubiertos en chocolate.', false, true, 2),
+('Chocman Pack', 2590, 22, 'http://localhost:8080/uploads/chocman.webp', 'Pack de Chocman rellenos con manjar y cubiertos en chocolate.', false, true, 2),
+('Galleta Oblea Super 8', 3650, 25, 'http://localhost:8080/uploads/super8.webp', 'Pack de obleas Super 8 rellenas con crema y cubiertas en chocolate.', true, true, 2),
+('Tableton Fruna', 3500, 20, 'http://localhost:8080/uploads/Tableton-Fruna.jpeg', 'Tabletones Fruna sabor frutilla y manjar, ideales para compartir.', true, true, 2),
+('Balde De Cubanitos', 7500, 8, 'http://localhost:8080/uploads/cubanitos tarro.png', 'Balde de cubanitos rellenos con manjar, formato familiar.', true, true, 2),
+('Malva Choc', 2000, 16, 'http://localhost:8080/uploads/bolsa-malva-choc-300x300.png', 'Bolsa de malvaviscos cubiertos en chocolate, sabor vainilla.', false, true, 2),
+('Bolsa Suny', 2990, 30, 'http://localhost:8080/uploads/bolsa-suny.png', 'Bolsa de caramelos Suny surtidos, ideal para compartir.', false, true, 3),
+('Bolsa Candy Surtido', 3990, 25, 'http://localhost:8080/uploads/candy-surtido-300x300.png', 'Bolsa con mix de caramelos frutales y ácidos, 300gr.', false, true, 3),
+('Bon Bon Bum Surtidos', 1990, 40, 'http://localhost:8080/uploads/BON-BON-BUM-SURTIDOS-300x300.png', 'Pack de Bon Bon Bum surtidos con sabores frutales y centro chicle.', false, true, 3),
+('Coyac Bowlings', 1990, 35, 'http://localhost:8080/uploads/COYAC-BOWLINGS-600x600.png', 'Caramelos Coyac Bowlings con centro líquido, sabores surtidos.', false, true, 3),
+('Caja Paleta Tigreton', 5350, 10, 'http://localhost:8080/uploads/21.Tigreton-600x600.png', 'Caja de paletas Tigreton con sabores frutales y envoltorio llamativo.', true, true, 3),
+('Bolsa Menta Chocolate', 3500, 18, 'http://localhost:8080/uploads/menta-chocolate.png', 'Bolsa de caramelos sabor menta con cobertura de chocolate.', false, true, 3),
+('Chicle Splot Acido', 2300, 22, 'http://localhost:8080/uploads/splot-acido.png', 'Chicle Splot sabor ácido, explosión de sabor en cada mordida.', false, true, 4),
+('Gomitas Ositos Acidas', 3500, 15, 'http://localhost:8080/uploads/WARHEADS-SOUR-GRUMPY-BEARS-BLUE-RASPBERRY-BOX.webp', 'Gomitas Warheads en forma de ositos, sabor frambuesa azul ultra ácido.', false, true, 4),
+('Chicle Hubba Bubba', 2400, 20, 'http://localhost:8080/uploads/chicle hubba.webp', 'Chicle Hubba Bubba sabor frutilla, textura suave y envolvente.', true, true, 4),
+('Gomitas Flipy', 1000, 50, 'http://localhost:8080/uploads/flipy gomita.webp', 'Gomitas Flipy sabor frutal, formato individual ideal para llevar.', false, true, 4),
+('Chicles Trident', 3590, 30, 'http://localhost:8080/uploads/chicle trident.webp', 'Pack de Chicles Trident, frescura duradera y variedad de sabores.', false, true, 4),
+('Gomitas RIP ROLLS', 2550, 25, 'http://localhost:8080/uploads/Rip-Rolls-Blue-Berry.png', 'Gomitas RIP ROLLS sabor arándano, formato enrollado y ácido.', true, true, 4);
