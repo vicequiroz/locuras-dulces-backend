@@ -1,0 +1,14 @@
+/*PARA INGRESAR EL USUARIO ADMIN A LA BASE DE DATOS HAY QUE GENERAR ESTE INSERT 
+Y ASI PODER INGRESAR POR LOGIN CON CONTRASEÑA: ADMIN123*/
+
+
+
+INSERT INTO usuario (nombre, correo, contrasena, rol, activo, fecha_registro)
+VALUES (
+    'Admin',
+    'admin@locurasdulces.cl',
+    '$2a$10$0/B8Bea2im8iYnCEkibaHuroPoxdNf9ZOLX7GP9yEnusoojm6qiQm',
+    'SUPER-ADMIN',
+    1,
+    NOW()
+);
