@@ -95,4 +95,5 @@ public ResponseEntity<?> login(@RequestBody Usuario loginData) {
     // Retornar usuario
     return ResponseEntity.ok(usuario);
 }
+   
 }
