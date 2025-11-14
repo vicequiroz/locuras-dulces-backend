@@ -61,6 +61,28 @@ public class ProductoRestControllers {
         return ResponseEntity.ok(productos);
     }
 
+    //Contar Productos
+    @Operation(
+        summary = "Contar productos en inventario",
+        description = "Devuelve el número total de productos registrados en el sistema."
+    )
+    @GetMapping("/total")
+    public ResponseEntity<Long> contarProductos() {
+        long total = productoServices.contarProductos();
+        return ResponseEntity.ok(total);
+    }
+
+    //Listar Productos con Stock Bajo
+    @Operation(
+        summary = "Listar productos con stock bajo",
+        description = "Devuelve los productos que tienen menos de 5 unidades en stock."
+    )
+    @GetMapping("/stock-bajo")
+    public ResponseEntity<List<Producto>> productosConStockBajo() {
+        List<Producto> stockBajo = productoServices.listarStockBajo();
+        return ResponseEntity.ok(stockBajo);
+    }
+
     //Listar Productos Destacados
     @Operation(
         summary = "Desactivar producto",

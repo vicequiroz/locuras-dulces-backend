@@ -65,4 +65,9 @@ public class UsuarioServicesImpl implements UsuarioServices {
     public Usuario buscarPorCorreo(String correo) {
         return usuarioRepository.findByCorreo(correo);
     }
+
+        @Override
+    public long contarUsuarios() {
+        return usuarioRepository.count();
+    }
 }

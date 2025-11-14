@@ -12,5 +12,7 @@ public interface ProductoServices {
     Producto actualizar(Long id, Producto productoActualizado);
     List<Producto> listarDestacados();
     Producto desactivar(Long id);
+    long contarProductos();
+    List<Producto> listarStockBajo();
 
 }

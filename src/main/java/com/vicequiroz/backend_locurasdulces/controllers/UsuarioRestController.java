@@ -50,6 +50,17 @@ public class UsuarioRestController {
         return ResponseEntity.ok(usuarios);
     }
 
+    //  Contar total usuarios
+    @Operation(
+    summary = "Contar usuarios registrados",
+    description = "Devuelve el número total de usuarios registrados en el sistema."
+)
+    @GetMapping("/total")
+    public ResponseEntity<Long> contarUsuarios() {
+        long total = usuarioServices.contarUsuarios();
+        return ResponseEntity.ok(total);
+    }
+
     //  Obtener por ID
      @Operation(
         summary = "Obtener usuario por ID",

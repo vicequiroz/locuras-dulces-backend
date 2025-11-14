@@ -6,4 +6,5 @@ import java.util.List;
 
 public interface ProductoRepositories extends CrudRepository<Producto, Long> {
     List<Producto> findByDestacadoTrue();
+    List<Producto> findByStockLessThan(int cantidad);
 }

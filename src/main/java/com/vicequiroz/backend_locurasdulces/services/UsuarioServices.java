@@ -12,4 +12,5 @@ public interface UsuarioServices {
     Usuario desactivar(Long id);
     boolean existeCorreo(String correo);
     Usuario buscarPorCorreo(String correo);
+    long contarUsuarios();
 }

@@ -56,6 +56,16 @@ public class ProductoServicesImpl implements ProductoServices {
     }
 
     @Override
+    public long contarProductos() {
+        return productoRepositories.count();
+    }
+
+    @Override
+    public List<Producto> listarStockBajo() {
+        return productoRepositories.findByStockLessThan(5);
+    }
+
+    @Override
     public Producto desactivar(Long id){
         Producto producto = obtenerId(id);
         producto.setActivo(false);
