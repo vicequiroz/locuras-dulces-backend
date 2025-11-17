@@ -10,9 +10,9 @@ public interface UsuarioServices {
     List<Usuario> listarTodos();
     Usuario actualizar(Long id, Usuario usuarioActualizado);
     Usuario desactivar(Long id);
-    Usuario activar(Long id); 
-    void eliminar(Long id);   
-    boolean existeCorreo(String correo);
-    Usuario buscarPorCorreo(String correo);
+    Usuario activar(Long id);
+    void eliminar(Long id);
+    boolean existeEmail(String email);
+    Usuario buscarPorEmail(String email);
     long contarUsuarios();
 }

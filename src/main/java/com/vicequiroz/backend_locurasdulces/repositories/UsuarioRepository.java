@@ -6,6 +6,6 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface UsuarioRepository extends CrudRepository<Usuario, Long> {
-    boolean existsByCorreo(String correo);
-    Usuario findByCorreo(String correo);
+    boolean existsByEmail(String email);
+    Usuario findByEmail(String email);
 }

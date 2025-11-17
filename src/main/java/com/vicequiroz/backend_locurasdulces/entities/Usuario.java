@@ -20,19 +20,25 @@ public class Usuario {
     @NotBlank(message = "El nombre es obligatorio")
     private String nombre;
 
+    @NotBlank(message = "El apellido es obligatorio")
+    private String apellido;
+
     @Email(message = "Correo inválido")
     @NotBlank(message = "El correo es obligatorio")
     @Column(unique = true)
-    private String correo;
+    private String email; // antes era "correo"
 
     @NotBlank(message = "La contraseña es obligatoria")
     @Size(min = 6, message = "La contraseña debe tener al menos 6 caracteres")
     private String contrasena;
 
     private String telefono;
-    private String direccion;
-    private String region;
+
+    // Dirección separada
+    private String calle;
+    private String numero;
     private String comuna;
+    private String region;
 
     @Column(name = "fecha_nacimiento")
     private LocalDate fechaNacimiento;

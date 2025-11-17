@@ -32,7 +32,7 @@ public class UsuarioRestController {
     @Operation(summary = "Registrar nuevo usuario", description = "Crea un nuevo usuario en el sistema")
     @PostMapping
     public ResponseEntity<?> crearUsuario(@Valid @RequestBody Usuario usuario) {
-        if (usuarioServices.existeCorreo(usuario.getCorreo())) {
+        if (usuarioServices.existeEmail(usuario.getEmail())) {
             return ResponseEntity.badRequest().body("Correo ya registrado");
         }
         Usuario nuevo = usuarioServices.crear(usuario);
@@ -82,22 +82,22 @@ public class UsuarioRestController {
         return ResponseEntity.noContent().build();
     }
 
-    @Operation(summary = "Buscar usuario por correo", description = "Obtiene los datos de un usuario usando su correo.")
-    @GetMapping("/correo/{correo}")
-    public ResponseEntity<Usuario> buscarPorCorreo(@PathVariable String correo) {
-        return ResponseEntity.ok(usuarioServices.buscarPorCorreo(correo));
+    @Operation(summary = "Buscar usuario por email", description = "Obtiene los datos de un usuario usando su email.")
+    @GetMapping("/email/{email}")
+    public ResponseEntity<Usuario> buscarPorEmail(@PathVariable String email) {
+        return ResponseEntity.ok(usuarioServices.buscarPorEmail(email));
     }
 
-    @Operation(summary = "Verificar existencia de correo", description = "Devuelve true si el correo ya está registrado.")
-    @GetMapping("/existe/{correo}")
-    public ResponseEntity<Boolean> existeCorreo(@PathVariable String correo) {
-        return ResponseEntity.ok(usuarioServices.existeCorreo(correo));
+    @Operation(summary = "Verificar existencia de email", description = "Devuelve true si el email ya está registrado.")
+    @GetMapping("/existe/{email}")
+    public ResponseEntity<Boolean> existeEmail(@PathVariable String email) {
+        return ResponseEntity.ok(usuarioServices.existeEmail(email));
     }
 
     @Operation(summary = "Iniciar sesión de usuario", description = "Valida las credenciales del usuario.")
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody Usuario loginData) {
-        Usuario usuario = usuarioServices.buscarPorCorreo(loginData.getCorreo());
+        Usuario usuario = usuarioServices.buscarPorEmail(loginData.getEmail());
 
         if (usuario == null || Boolean.FALSE.equals(usuario.getActivo())) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
@@ -106,7 +106,7 @@ public class UsuarioRestController {
 
         if (!passwordEncoder.matches(loginData.getContrasena(), usuario.getContrasena())) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                                 .body("Correo o contraseña incorrectos");
+                                 .body("Email o contraseña incorrectos");
         }
 
         return ResponseEntity.ok(usuario);

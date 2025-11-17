@@ -39,11 +39,14 @@ public class UsuarioServicesImpl implements UsuarioServices {
     public Usuario actualizar(Long id, Usuario actualizado) {
         Usuario existente = obtenerId(id);
         existente.setNombre(actualizado.getNombre());
-        existente.setCorreo(actualizado.getCorreo());
+        existente.setApellido(actualizado.getApellido());
+        existente.setEmail(actualizado.getEmail());
         existente.setTelefono(actualizado.getTelefono());
-        existente.setDireccion(actualizado.getDireccion());
-        existente.setRegion(actualizado.getRegion());
+        existente.setCalle(actualizado.getCalle());
+        existente.setNumero(actualizado.getNumero());
         existente.setComuna(actualizado.getComuna());
+        existente.setRegion(actualizado.getRegion());
+        existente.setFechaNacimiento(actualizado.getFechaNacimiento());
         existente.setRol(actualizado.getRol());
         existente.setActivo(actualizado.getActivo());
         return usuarioRepository.save(existente);
@@ -69,13 +72,13 @@ public class UsuarioServicesImpl implements UsuarioServices {
     }
 
     @Override
-    public boolean existeCorreo(String correo) {
-        return usuarioRepository.existsByCorreo(correo);
+    public boolean existeEmail(String email) {
+        return usuarioRepository.existsByEmail(email);
     }
 
     @Override
-    public Usuario buscarPorCorreo(String correo) {
-        return usuarioRepository.findByCorreo(correo);
+    public Usuario buscarPorEmail(String email) {
+        return usuarioRepository.findByEmail(email);
     }
 
     @Override

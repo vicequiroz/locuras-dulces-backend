@@ -33,25 +33,25 @@ class UsuarioServicesImplTest {
     void testCrearUsuario() {
         Usuario usuario = new Usuario();
         usuario.setId(1L);
-        usuario.setNombre("Paula Rojas");
-        usuario.setCorreo("paula@example.com");
+        usuario.setNombre("Paula");
+        usuario.setApellido("Rojas");
+        usuario.setEmail("paula@example.com");
         usuario.setContrasena("123456");
 
-        // Simula que la contraseña se encripta
         when(passwordEncoder.encode("123456")).thenReturn("encoded123");
         when(usuarioRepository.save(any(Usuario.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
         Usuario resultado = usuarioServices.crear(usuario);
 
-        // Verificaciones
         assertNotNull(resultado);
-        assertEquals("Paula Rojas", resultado.getNombre());
+        assertEquals("Paula", resultado.getNombre());
+        assertEquals("Rojas", resultado.getApellido());
         assertEquals("encoded123", resultado.getContrasena());
         assertTrue(resultado.getActivo());
         verify(usuarioRepository, times(1)).save(usuario);
     }
 
-    //  Test 2: Listar todos los usuarios
+    // Test 2: Listar todos los usuarios
     @Test
     void testListarTodosLosUsuarios() {
         Usuario u1 = new Usuario();
@@ -67,19 +67,19 @@ class UsuarioServicesImplTest {
         verify(usuarioRepository, times(1)).findAll();
     }
 
-    // Test 3: Buscar por correo
+    // Test 3: Buscar por email
     @Test
-    void testBuscarPorCorreo() {
+    void testBuscarPorEmail() {
         Usuario usuario = new Usuario();
         usuario.setId(1L);
-        usuario.setCorreo("paula@example.com");
+        usuario.setEmail("paula@example.com");
 
-        when(usuarioRepository.findByCorreo("paula@example.com")).thenReturn(usuario);
+        when(usuarioRepository.findByEmail("paula@example.com")).thenReturn(usuario);
 
-        Usuario resultado = usuarioServices.buscarPorCorreo("paula@example.com");
+        Usuario resultado = usuarioServices.buscarPorEmail("paula@example.com");
 
         assertNotNull(resultado);
-        assertEquals("paula@example.com", resultado.getCorreo());
-        verify(usuarioRepository, times(1)).findByCorreo("paula@example.com");
+        assertEquals("paula@example.com", resultado.getEmail());
+        verify(usuarioRepository, times(1)).findByEmail("paula@example.com");
     }
 }
