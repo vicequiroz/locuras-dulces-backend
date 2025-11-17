@@ -1,5 +1,6 @@
 package com.vicequiroz.backend_locurasdulces.controllers;
 
+import com.vicequiroz.backend_locurasdulces.dto.BoletaRequestDTO;
 import com.vicequiroz.backend_locurasdulces.entities.Boleta;
 import com.vicequiroz.backend_locurasdulces.entities.DetalleBoleta;
 import com.vicequiroz.backend_locurasdulces.services.BoletaServices;
@@ -29,11 +30,14 @@ public class BoletaRestController {
         description = "Recibe el ID del cliente, los productos comprados y el medio de pago. Calcula IVA y guarda la boleta."
     )
     @PostMapping
-    public ResponseEntity<Boleta> generarBoleta(
-            @RequestParam Long idUsuario,
-            @RequestParam String medioPago,
-            @RequestBody List<DetalleBoleta> detalles) {
-        Boleta boleta = boletaServices.generarBoleta(idUsuario, detalles, medioPago);
+    public ResponseEntity<Boleta> generarBoleta(@RequestBody BoletaRequestDTO request) {
+        System.out.println("BoletaRequestDTO recibido: " + request); 
+        Boleta boleta = boletaServices.generarBoleta(
+            request.getIdUsuario(),
+            request.getDetalles(),
+            request.getMedioPago()
+            // Si más adelante quieres guardar la dirección, puedes pasar request.getDireccion()
+        );
         return ResponseEntity.ok(boleta);
     }
 
