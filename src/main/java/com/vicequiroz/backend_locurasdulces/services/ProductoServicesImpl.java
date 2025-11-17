@@ -72,4 +72,11 @@ public class ProductoServicesImpl implements ProductoServices {
         return productoRepositories.save(producto);
     }
 
+    @Override
+    public Producto activar(Long id) {
+        Producto producto = obtenerId(id);
+        producto.setActivo(true);
+        return productoRepositories.save(producto);
+    }
+
 }

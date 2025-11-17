@@ -85,8 +85,8 @@ public class ProductoRestControllers {
 
     //Listar Productos Destacados
     @Operation(
-        summary = "Desactivar producto",
-        description = "Desactiva temporalmente un producto, evitando que se muestre en el frontend.")
+        summary = "Listar productos destacados",
+        description = "Devuelve los productos marcados como destacados para promoción en el frontend.")
     @GetMapping("/destacados")
     public ResponseEntity<List<Producto>> listarDestacados() {
         List<Producto> destacados = productoServices.listarDestacados();
@@ -120,6 +120,15 @@ public class ProductoRestControllers {
     @PatchMapping("/{id}/desactivar")
     public ResponseEntity<Producto> desactivar(@PathVariable Long id) {
         return ResponseEntity.ok(productoServices.desactivar(id));
+    }
+
+    //Activar Producto
+    @Operation(
+        summary = "Activar producto", 
+        description = "Reactiva un producto previamente desactivado, permitiendo que vuelva a mostrarse en el frontend.")
+    @PatchMapping("/{id}/activar")
+    public ResponseEntity<Producto> activar(@PathVariable Long id) {
+        return ResponseEntity.ok(productoServices.activar(id));
     }
 
     //SubirImagen
