@@ -57,6 +57,18 @@ public class UsuarioServicesImpl implements UsuarioServices {
     }
 
     @Override
+    public Usuario activar(Long id) {
+        Usuario usuario = obtenerId(id);
+        usuario.setActivo(true);
+        return usuarioRepository.save(usuario);
+    }
+
+    @Override
+    public void eliminar(Long id) {
+        usuarioRepository.deleteById(id);
+    }
+
+    @Override
     public boolean existeCorreo(String correo) {
         return usuarioRepository.existsByCorreo(correo);
     }
@@ -66,7 +78,7 @@ public class UsuarioServicesImpl implements UsuarioServices {
         return usuarioRepository.findByCorreo(correo);
     }
 
-        @Override
+    @Override
     public long contarUsuarios() {
         return usuarioRepository.count();
     }

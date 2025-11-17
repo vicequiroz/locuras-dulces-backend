@@ -16,8 +16,8 @@ import java.util.List;
 @Tag(
     name = "Usuarios",
     description = "Endpoints para la gestión de usuarios del sistema Locuras Dulces. " +
-                  "Permite crear, listar, actualizar, desactivar y autenticar usuarios.")
-
+                  "Permite crear, listar, actualizar, desactivar, activar, eliminar y autenticar usuarios."
+)
 @CrossOrigin(origins = "http://localhost:5173")
 @RestController
 @RequestMapping("/api/usuarios")
@@ -29,8 +29,7 @@ public class UsuarioRestController {
     @Autowired
     private BCryptPasswordEncoder passwordEncoder;
 
-    // Crear usuario
-     @Operation(summary = "Registrar nuevo usuario", description = "Crea un nuevo usuario en el sistema")
+    @Operation(summary = "Registrar nuevo usuario", description = "Crea un nuevo usuario en el sistema")
     @PostMapping
     public ResponseEntity<?> crearUsuario(@Valid @RequestBody Usuario usuario) {
         if (usuarioServices.existeCorreo(usuario.getCorreo())) {
@@ -40,108 +39,76 @@ public class UsuarioRestController {
         return ResponseEntity.ok(nuevo);
     }
 
-    //  Listar todos
-    @Operation(
-        summary = "Listar todos los usuarios",
-        description = "Obtiene la lista completa de usuarios registrados, incluyendo su estado (activo o inactivo).")
+    @Operation(summary = "Listar todos los usuarios", description = "Obtiene la lista completa de usuarios registrados.")
     @GetMapping
     public ResponseEntity<List<Usuario>> listarUsuarios() {
-        List<Usuario> usuarios = usuarioServices.listarTodos();
-        return ResponseEntity.ok(usuarios);
+        return ResponseEntity.ok(usuarioServices.listarTodos());
     }
 
-    //  Contar total usuarios
-    @Operation(
-    summary = "Contar usuarios registrados",
-    description = "Devuelve el número total de usuarios registrados en el sistema."
-)
+    @Operation(summary = "Contar usuarios registrados", description = "Devuelve el número total de usuarios registrados.")
     @GetMapping("/total")
     public ResponseEntity<Long> contarUsuarios() {
-        long total = usuarioServices.contarUsuarios();
-        return ResponseEntity.ok(total);
+        return ResponseEntity.ok(usuarioServices.contarUsuarios());
     }
 
-    //  Obtener por ID
-     @Operation(
-        summary = "Obtener usuario por ID",
-        description = "Busca un usuario específico mediante su ID y devuelve sus datos completos.")
+    @Operation(summary = "Obtener usuario por ID", description = "Busca un usuario específico mediante su ID.")
     @GetMapping("/{id}")
     public ResponseEntity<Usuario> obtenerUsuarioPorId(@PathVariable Long id) {
-        Usuario usuario = usuarioServices.obtenerId(id);
-        return ResponseEntity.ok(usuario);
+        return ResponseEntity.ok(usuarioServices.obtenerId(id));
     }
 
-    //  Actualizar
-    @Operation(
-        summary = "Actualizar usuario",
-        description = """
-            Permite modificar los datos personales o el rol de un usuario existente.<br>
-            Si el usuario no existe, devuelve un error 404.
-            """)
+    @Operation(summary = "Actualizar usuario", description = "Modifica los datos personales o el rol de un usuario existente.")
     @PutMapping("/{id}")
     public ResponseEntity<Usuario> actualizarUsuario(@PathVariable Long id, @Valid @RequestBody Usuario actualizado) {
-        Usuario usuario = usuarioServices.actualizar(id, actualizado);
-        return ResponseEntity.ok(usuario);
+        return ResponseEntity.ok(usuarioServices.actualizar(id, actualizado));
     }
 
-    //  Desactivar
-    @Operation(
-        summary = "Desactivar usuario",
-        description = "Cambia el estado del usuario a inactivo sin eliminarlo de la base de datos.")
+    @Operation(summary = "Desactivar usuario", description = "Cambia el estado del usuario a inactivo sin eliminarlo.")
     @PatchMapping("/{id}/desactivar")
     public ResponseEntity<Usuario> desactivarUsuario(@PathVariable Long id) {
-        Usuario usuario = usuarioServices.desactivar(id);
-        return ResponseEntity.ok(usuario);
+        return ResponseEntity.ok(usuarioServices.desactivar(id));
     }
 
-    // Buscar por correo
-     @Operation(
-        summary = "Buscar usuario por correo",
-        description = "Obtiene los datos de un usuario usando su dirección de correo electrónico.")
+    @Operation(summary = "Activar usuario", description = "Reactiva un usuario previamente desactivado.")
+    @PatchMapping("/{id}/activar")
+    public ResponseEntity<Usuario> activarUsuario(@PathVariable Long id) {
+        return ResponseEntity.ok(usuarioServices.activar(id));
+    }
 
+    @Operation(summary = "Eliminar usuario", description = "Elimina definitivamente al usuario de la base de datos.")
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> eliminarUsuario(@PathVariable Long id) {
+        usuarioServices.eliminar(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @Operation(summary = "Buscar usuario por correo", description = "Obtiene los datos de un usuario usando su correo.")
     @GetMapping("/correo/{correo}")
     public ResponseEntity<Usuario> buscarPorCorreo(@PathVariable String correo) {
-        Usuario usuario = usuarioServices.buscarPorCorreo(correo);
-        return ResponseEntity.ok(usuario);
+        return ResponseEntity.ok(usuarioServices.buscarPorCorreo(correo));
     }
 
-    // Verificar si correo existe
-
-    @Operation(
-        summary = "Verificar existencia de correo",
-        description = "Verifica si el correo ingresado ya está registrado en el sistema. Devuelve true o false.")
+    @Operation(summary = "Verificar existencia de correo", description = "Devuelve true si el correo ya está registrado.")
     @GetMapping("/existe/{correo}")
     public ResponseEntity<Boolean> existeCorreo(@PathVariable String correo) {
-        boolean existe = usuarioServices.existeCorreo(correo);
-        return ResponseEntity.ok(existe);
+        return ResponseEntity.ok(usuarioServices.existeCorreo(correo));
     }
 
-    //  Login con encriptación
-     @Operation(
-        summary = "Iniciar sesión de usuario",
-        description = """
-            Valida las credenciales del usuario (correo y contraseña).<br>
-            - Si son correctas, devuelve los datos del usuario.<br>
-            - Si el usuario está desactivado o las credenciales son inválidas, devuelve error 401.""")
+    @Operation(summary = "Iniciar sesión de usuario", description = "Valida las credenciales del usuario.")
     @PostMapping("/login")
-public ResponseEntity<?> login(@RequestBody Usuario loginData) {
-    // Buscar usuario por correo
-    Usuario usuario = usuarioServices.buscarPorCorreo(loginData.getCorreo());
+    public ResponseEntity<?> login(@RequestBody Usuario loginData) {
+        Usuario usuario = usuarioServices.buscarPorCorreo(loginData.getCorreo());
 
-    // Verificar si existe y está activo
-    if (usuario == null || Boolean.FALSE.equals(usuario.getActivo())) {
-        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                             .body("Usuario no encontrado o desactivado");
+        if (usuario == null || Boolean.FALSE.equals(usuario.getActivo())) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                                 .body("Usuario no encontrado o desactivado");
+        }
+
+        if (!passwordEncoder.matches(loginData.getContrasena(), usuario.getContrasena())) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                                 .body("Correo o contraseña incorrectos");
+        }
+
+        return ResponseEntity.ok(usuario);
     }
-
-    // Verificar contraseña
-    if (!passwordEncoder.matches(loginData.getContrasena(), usuario.getContrasena())) {
-        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                             .body("Correo o contraseña incorrectos");
-    }
-
-    // Retornar usuario
-    return ResponseEntity.ok(usuario);
-}
-   
 }
