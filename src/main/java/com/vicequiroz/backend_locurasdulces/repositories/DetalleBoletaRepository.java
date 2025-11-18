@@ -11,7 +11,7 @@ import java.util.List;
 public interface DetalleBoletaRepository extends CrudRepository<DetalleBoleta, Long> {
 
     // Forma segura usando @Query para evitar problemas con guion bajo
-    @Query("SELECT d FROM DetalleBoleta d WHERE d.boleta.id_boleta = :idBoleta")
+    @Query("SELECT d FROM DetalleBoleta d WHERE d.boleta.idBoleta = :idBoleta")
     List<DetalleBoleta> findByBoletaId(@Param("idBoleta") Long idBoleta);
 
 }

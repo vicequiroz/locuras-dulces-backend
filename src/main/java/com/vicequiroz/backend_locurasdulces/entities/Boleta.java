@@ -13,7 +13,7 @@ public class Boleta {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id_boleta;
+    private Long idBoleta;
 
     private LocalDate fecha;
 

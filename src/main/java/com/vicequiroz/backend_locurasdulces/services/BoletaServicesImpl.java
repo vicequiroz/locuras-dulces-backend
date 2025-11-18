@@ -1,5 +1,6 @@
 package com.vicequiroz.backend_locurasdulces.services;
 
+import com.vicequiroz.backend_locurasdulces.dto.DetalleBoletaDTO;
 import com.vicequiroz.backend_locurasdulces.entities.Boleta;
 import com.vicequiroz.backend_locurasdulces.entities.DetalleBoleta;
 import com.vicequiroz.backend_locurasdulces.entities.Producto;
@@ -12,6 +13,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -30,19 +32,25 @@ public class BoletaServicesImpl implements BoletaServices {
     private ProductoRepositories productoRepositories;
 
     @Override
-    public Boleta generarBoleta(Long idUsuario, List<DetalleBoleta> detalles, String medioPago) {
+    public Boleta generarBoleta(Long idUsuario, List<DetalleBoletaDTO> detallesDTO, String medioPago) {
         Usuario cliente = usuarioRepository.findById(idUsuario)
                 .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
 
         long total = 0;
-        for (DetalleBoleta detalle : detalles) {
-            Producto producto = productoRepositories.findById(detalle.getProducto().getId())
+        List<DetalleBoleta> detalles = new ArrayList<>();
+
+        for (DetalleBoletaDTO dto : detallesDTO) {
+            Producto producto = productoRepositories.findById(dto.getIdProducto())
                     .orElseThrow(() -> new RuntimeException("Producto no encontrado"));
 
+            DetalleBoleta detalle = new DetalleBoleta();
             detalle.setProducto(producto);
+            detalle.setCantidad(dto.getCantidad());
             detalle.setPrecio_unitario(producto.getPrecio());
-            detalle.setSubtotal(producto.getPrecio() * detalle.getCantidad());
+            detalle.setSubtotal(producto.getPrecio() * dto.getCantidad());
+
             total += detalle.getSubtotal();
+            detalles.add(detalle);
         }
 
         long totalAfecto = Math.round(total / 1.19);

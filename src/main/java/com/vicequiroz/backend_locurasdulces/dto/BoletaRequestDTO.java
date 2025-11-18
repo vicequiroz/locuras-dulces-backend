@@ -1,6 +1,5 @@
 package com.vicequiroz.backend_locurasdulces.dto;
 
-import com.vicequiroz.backend_locurasdulces.entities.DetalleBoleta;
 import lombok.Data;
 import lombok.ToString;
 
@@ -12,5 +11,5 @@ public class BoletaRequestDTO {
     private Long idUsuario;
     private String medioPago;
     private DireccionDTO direccion;
-    private List<DetalleBoleta> detalles;
+    private List<DetalleBoletaDTO> detalles;
 }
