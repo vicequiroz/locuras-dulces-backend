@@ -83,6 +83,21 @@ public class BoletaRestController {
         return ResponseEntity.ok(mapBoletaToDTO(boleta));
     }
 
+    // -----------------------------
+    // LISTAR TODAS LAS BOLETAS
+    // -----------------------------
+    @GetMapping
+    @Operation(summary = "Listar todas las boletas")
+    public ResponseEntity<List<BoletaResponseDTO>> listarTodas() {
+
+        List<BoletaResponseDTO> dtos = boletaServices.listarTodas()
+                .stream()
+                .map(this::mapBoletaToDTO)
+                .collect(Collectors.toList());
+
+        return ResponseEntity.ok(dtos);
+    }
+
     // ===================================================================
     // ============================ MAPPERS ==============================
     // ===================================================================

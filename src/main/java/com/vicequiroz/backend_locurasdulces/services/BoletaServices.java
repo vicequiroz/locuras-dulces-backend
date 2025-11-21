@@ -15,4 +15,7 @@ public interface BoletaServices {
     List<Boleta> listarBoletasCliente(Long idCliente);
 
     List<DetalleBoleta> listarDetallesBoleta(Long idBoleta);
+
+    List<Boleta> listarTodas();
+
 }

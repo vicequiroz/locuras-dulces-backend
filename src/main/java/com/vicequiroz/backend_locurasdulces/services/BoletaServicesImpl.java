@@ -96,6 +96,12 @@ public class BoletaServicesImpl implements BoletaServices {
     }
 
     @Override
+    public List<Boleta> listarTodas() {
+        return boletaRepository.findAll();
+    }
+
+
+    @Override
     public List<DetalleBoleta> listarDetallesBoleta(Long idBoleta) {
         return detalleBoletaRepository.findByBoletaId(idBoleta);
     }
