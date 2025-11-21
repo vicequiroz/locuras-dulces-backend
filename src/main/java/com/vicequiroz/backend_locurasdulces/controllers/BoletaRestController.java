@@ -4,6 +4,7 @@ import com.vicequiroz.backend_locurasdulces.dto.BoletaRequestDTO;
 import com.vicequiroz.backend_locurasdulces.dto.BoletaResponseDTO;
 import com.vicequiroz.backend_locurasdulces.dto.DetalleBoletaDTO;
 import com.vicequiroz.backend_locurasdulces.entities.Boleta;
+import com.vicequiroz.backend_locurasdulces.entities.DetalleBoleta;
 import com.vicequiroz.backend_locurasdulces.services.BoletaServices;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -15,8 +16,8 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @Tag(
-    name = "Boletas",
-    description = "Endpoints para generar y consultar boletas de compra 🧾."
+        name = "Boletas",
+        description = "Endpoints para generar y consultar boletas de compra 🧾."
 )
 @CrossOrigin(origins = "http://localhost:5173")
 @RestController
@@ -26,6 +27,9 @@ public class BoletaRestController {
     @Autowired
     private BoletaServices boletaServices;
 
+    // -----------------------------
+    // GENERAR BOLETA
+    // -----------------------------
     @PostMapping
     @Operation(summary = "Generar boleta")
     public ResponseEntity<BoletaResponseDTO> generarBoleta(@RequestBody BoletaRequestDTO request) {
@@ -39,6 +43,9 @@ public class BoletaRestController {
         return ResponseEntity.ok(mapBoletaToDTO(boleta));
     }
 
+    // -----------------------------
+    // LISTAR BOLETAS DE UN CLIENTE
+    // -----------------------------
     @GetMapping("/cliente/{idCliente}")
     @Operation(summary = "Listar boletas por cliente")
     public ResponseEntity<List<BoletaResponseDTO>> listar(@PathVariable Long idCliente) {
@@ -51,22 +58,24 @@ public class BoletaRestController {
         return ResponseEntity.ok(dtos);
     }
 
+    // -----------------------------
+    // LISTAR DETALLES DE UNA BOLETA
+    // -----------------------------
     @GetMapping("/{idBoleta}/detalles")
     @Operation(summary = "Listar detalles de una boleta")
     public ResponseEntity<List<DetalleBoletaDTO>> detalles(@PathVariable Long idBoleta) {
 
         List<DetalleBoletaDTO> dtos = boletaServices.listarDetallesBoleta(idBoleta)
                 .stream()
-                .map(d -> {
-                    DetalleBoletaDTO dto = new DetalleBoletaDTO();
-                    dto.setIdProducto(d.getProducto().getId());
-                    dto.setCantidad(d.getCantidad());
-                    return dto;
-                }).collect(Collectors.toList());
+                .map(this::mapDetalleToDTO)
+                .collect(Collectors.toList());
 
         return ResponseEntity.ok(dtos);
     }
 
+    // -----------------------------
+    // OBTENER UNA BOLETA COMPLETA
+    // -----------------------------
     @GetMapping("/{id}")
     @Operation(summary = "Obtener una boleta")
     public ResponseEntity<BoletaResponseDTO> obtener(@PathVariable Long id) {
@@ -74,7 +83,29 @@ public class BoletaRestController {
         return ResponseEntity.ok(mapBoletaToDTO(boleta));
     }
 
-    // MAPPER
+    // ===================================================================
+    // ============================ MAPPERS ==============================
+    // ===================================================================
+
+    private DetalleBoletaDTO mapDetalleToDTO(DetalleBoleta detalle) {
+        DetalleBoletaDTO dto = new DetalleBoletaDTO();
+
+        // Acomodamos a tu DTO: idProducto, nombreProducto, precioUnitario, subtotal, cantidad
+        if (detalle.getProducto() != null) {
+            dto.setIdProducto(detalle.getProducto().getId());
+            dto.setProductoNombre(detalle.getProducto().getNombre());
+        } else {
+            dto.setIdProducto(null);
+            dto.setProductoNombre(null);
+        }
+
+        dto.setCantidad(detalle.getCantidad());
+        dto.setPrecioUnitario(detalle.getPrecioUnitario());
+        dto.setSubtotal(detalle.getSubtotal());
+
+        return dto;
+    }
+
     private BoletaResponseDTO mapBoletaToDTO(Boleta boleta) {
 
         BoletaResponseDTO dto = new BoletaResponseDTO();
@@ -84,17 +115,19 @@ public class BoletaRestController {
         dto.setTotalAfecto(boleta.getTotalAfecto());
         dto.setIva(boleta.getIva());
         dto.setMedioPago(boleta.getMedioPago());
-        dto.setClienteId(boleta.getCliente().getId());
+
+        // cliente puede ser null en casos raros — prevenir NPE
+        dto.setClienteId(boleta.getCliente() != null ? boleta.getCliente().getId() : null);
 
         dto.setDetalles(
-                boleta.getDetalles().stream().map(det -> {
-                    DetalleBoletaDTO d = new DetalleBoletaDTO();
-                    d.setIdProducto(det.getProducto().getId());
-                    d.setCantidad(det.getCantidad());
-                    return d;
-                }).collect(Collectors.toList())
+                boleta.getDetalles() == null
+                        ? List.of()
+                        : boleta.getDetalles().stream()
+                          .map(this::mapDetalleToDTO)
+                          .collect(Collectors.toList())
         );
 
         return dto;
     }
+
 }
