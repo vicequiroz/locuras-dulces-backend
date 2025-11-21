@@ -33,6 +33,7 @@ public class BoletaServicesImpl implements BoletaServices {
 
     @Override
     public Boleta generarBoleta(Long idUsuario, List<DetalleBoletaDTO> detallesDTO, String medioPago) {
+
         Usuario cliente = usuarioRepository.findById(idUsuario)
                 .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
 
@@ -40,20 +41,29 @@ public class BoletaServicesImpl implements BoletaServices {
         List<DetalleBoleta> detalles = new ArrayList<>();
 
         for (DetalleBoletaDTO dto : detallesDTO) {
+
             Producto producto = productoRepositories.findById(dto.getIdProducto())
                     .orElseThrow(() -> new RuntimeException("Producto no encontrado"));
+
+            if (producto.getStock() < dto.getCantidad()) {
+                throw new RuntimeException("Stock insuficiente para: " + producto.getNombre());
+            }
+
+            // Actualizar stock
+            producto.setStock(producto.getStock() - dto.getCantidad());
+            productoRepositories.save(producto);
 
             DetalleBoleta detalle = new DetalleBoleta();
             detalle.setProducto(producto);
             detalle.setCantidad(dto.getCantidad());
-            detalle.setPrecio_unitario(producto.getPrecio());
+            detalle.setPrecioUnitario(producto.getPrecio()); // precio con IVA
             detalle.setSubtotal(producto.getPrecio() * dto.getCantidad());
 
             total += detalle.getSubtotal();
             detalles.add(detalle);
         }
 
-        long totalAfecto = Math.round(total / 1.19);
+        long totalAfecto = Math.round(total / 1.19d);
         long iva = total - totalAfecto;
 
         Boleta boleta = new Boleta();
@@ -64,14 +74,14 @@ public class BoletaServicesImpl implements BoletaServices {
         boleta.setIva(iva);
         boleta.setMedioPago(medioPago);
 
-        Boleta boletaGuardada = boletaRepository.save(boleta);
-
-        for (DetalleBoleta detalle : detalles) {
-            detalle.setBoleta(boletaGuardada);
-            detalleBoletaRepository.save(detalle);
+        // Asignar detalles antes de guardar
+        for (DetalleBoleta d : detalles) {
+            d.setBoleta(boleta);
         }
+        boleta.setDetalles(detalles);
 
-        return boletaGuardada;
+        // Guardar boleta + detalles (gracias al cascade)
+        return boletaRepository.save(boleta);
     }
 
     @Override

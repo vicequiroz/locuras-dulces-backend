@@ -3,9 +3,10 @@ Y ASI PODER INGRESAR POR LOGIN CON CONTRASEÑA: ADMIN123*/
 
 
 
-INSERT INTO usuario (nombre, correo, contrasena, rol, activo, fecha_registro)
+INSERT INTO usuario (nombre,apellido, email, contrasena, rol, activo, fecha_registro)
 VALUES (
     'Admin',
+    'system',
     'admin@locurasdulces.cl',
     '$2a$10$0/B8Bea2im8iYnCEkibaHuroPoxdNf9ZOLX7GP9yEnusoojm6qiQm',
     'SUPER-ADMIN',

@@ -1,5 +1,6 @@
 package com.vicequiroz.backend_locurasdulces.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -11,10 +12,11 @@ public class DetalleBoleta {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id_detalle;
+    private Long idDetalle;
 
     @ManyToOne
     @JoinColumn(name = "boleta_id")
+    @JsonIgnore // evita bucle JSON boleta → detalles → boleta
     private Boleta boleta;
 
     @ManyToOne
@@ -23,6 +25,11 @@ public class DetalleBoleta {
 
     private Integer cantidad;
 
-    private Long precio_unitario; // Incluye IVA
-    private Long subtotal;        // precio_unitario * cantidad
+    private Long precioUnitario; // con IVA
+    private Long subtotal;       // precioUnitario * cantidad
+
+    public void setPrecioUnitario(Long precioUnitario) {
+    this.precioUnitario = precioUnitario;
+}
+
 }

@@ -12,7 +12,7 @@ import java.util.List;
 
 @Tag(
     name = "Detalles de Boleta",
-    description = "Endpoints para consultar y administrar los detalles de cada boleta 🧾."
+    description = "Endpoints para consultar y administrar los detalles de cada boleta."
 )
 @CrossOrigin(origins = "http://localhost:5173")
 @RestController
@@ -22,30 +22,25 @@ public class DetalleBoletaRestController {
     @Autowired
     private DetalleBoletaServices detalleBoletaServices;
 
-    @Operation(
-        summary = "Obtener detalle por ID",
-        description = "Devuelve un detalle específico de boleta."
-    )
+    @Operation(summary = "Obtener detalle por ID")
     @GetMapping("/{id}")
     public ResponseEntity<DetalleBoleta> obtenerDetalle(@PathVariable Long id) {
-        DetalleBoleta detalle = detalleBoletaServices.obtenerId(id);
-        return ResponseEntity.ok(detalle);
+        return ResponseEntity.ok(detalleBoletaServices.obtenerId(id));
     }
 
-    @Operation(
-        summary = "Listar todos los detalles",
-        description = "Devuelve todos los detalles de boleta registrados en el sistema."
-    )
+    @Operation(summary = "Listar todos los detalles")
     @GetMapping
     public ResponseEntity<List<DetalleBoleta>> listarTodos() {
-        List<DetalleBoleta> detalles = detalleBoletaServices.listarTodos();
-        return ResponseEntity.ok(detalles);
+        return ResponseEntity.ok(detalleBoletaServices.listarTodos());
     }
 
-    @Operation(
-        summary = "Eliminar detalle de boleta",
-        description = "Elimina un detalle específico. ⚠️ Acción irreversible."
-    )
+    @Operation(summary = "Listar detalles por ID de boleta")
+    @GetMapping("/boleta/{idBoleta}")
+    public ResponseEntity<List<DetalleBoleta>> listarPorBoleta(@PathVariable Long idBoleta) {
+        return ResponseEntity.ok(detalleBoletaServices.listarPorBoleta(idBoleta));
+    }
+
+    @Operation(summary = "Eliminar detalle")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> eliminar(@PathVariable Long id) {
         detalleBoletaServices.eliminar(id);

@@ -3,7 +3,10 @@ package com.vicequiroz.backend_locurasdulces.entities;
 import jakarta.persistence.*;
 import lombok.*;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 @Data
 @NoArgsConstructor
@@ -25,8 +28,10 @@ public class Boleta {
 
     @ManyToOne
     @JoinColumn(name = "cliente_id")
+    @JsonIgnore
     private Usuario cliente;
 
-    @OneToMany(mappedBy = "boleta", cascade = CascadeType.ALL)
-    private List<DetalleBoleta> detalles;
+    @OneToMany(mappedBy = "boleta", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<DetalleBoleta> detalles = new ArrayList<>();
+
 }

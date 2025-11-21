@@ -10,6 +10,5 @@ import java.util.List;
 public class BoletaRequestDTO {
     private Long idUsuario;
     private String medioPago;
-    private DireccionDTO direccion;
     private List<DetalleBoletaDTO> detalles;
 }

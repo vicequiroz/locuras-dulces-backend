@@ -16,7 +16,7 @@ public class DetalleBoletaServicesImpl implements DetalleBoletaServices {
     @Override
     public DetalleBoleta obtenerId(Long id) {
         return detalleBoletaRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Detalle no encontrado"));
+                .orElseThrow(() -> new RuntimeException("Detalle de boleta no encontrado"));
     }
 
     @Override
@@ -32,7 +32,7 @@ public class DetalleBoletaServicesImpl implements DetalleBoletaServices {
     @Override
     public void eliminar(Long id) {
         if (!detalleBoletaRepository.existsById(id)) {
-            throw new RuntimeException("Detalle no encontrado");
+            throw new RuntimeException("Detalle de boleta no encontrado");
         }
         detalleBoletaRepository.deleteById(id);
     }
