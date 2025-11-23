@@ -13,7 +13,8 @@ public class BoletaResponseDTO {
     private Long totalAfecto;   // Total sin IVA
     private Long iva;           // IVA calculado (19%)
     private String medioPago;
-    private Long clienteId;     // solo el ID del cliente
+    private Long clienteId;
+    private ClienteSimpleDTO cliente;      
     private List<DetalleBoletaDTO> detalles;
 }
 

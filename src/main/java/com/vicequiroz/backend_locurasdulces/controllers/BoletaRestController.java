@@ -2,6 +2,7 @@ package com.vicequiroz.backend_locurasdulces.controllers;
 
 import com.vicequiroz.backend_locurasdulces.dto.BoletaRequestDTO;
 import com.vicequiroz.backend_locurasdulces.dto.BoletaResponseDTO;
+import com.vicequiroz.backend_locurasdulces.dto.ClienteSimpleDTO;
 import com.vicequiroz.backend_locurasdulces.dto.DetalleBoletaDTO;
 import com.vicequiroz.backend_locurasdulces.entities.Boleta;
 import com.vicequiroz.backend_locurasdulces.entities.DetalleBoleta;
@@ -15,10 +16,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.stream.Collectors;
 
-@Tag(
-        name = "Boletas",
-        description = "Endpoints para generar y consultar boletas de compra 🧾."
-)
+@Tag(name = "Boletas", description = "Endpoints para generar y consultar boletas de compra 🧾.")
 @CrossOrigin(origins = "http://localhost:5173")
 @RestController
 @RequestMapping("/api/boletas")
@@ -37,8 +35,7 @@ public class BoletaRestController {
         Boleta boleta = boletaServices.generarBoleta(
                 request.getIdUsuario(),
                 request.getDetalles(),
-                request.getMedioPago()
-        );
+                request.getMedioPago());
 
         return ResponseEntity.ok(mapBoletaToDTO(boleta));
     }
@@ -105,7 +102,8 @@ public class BoletaRestController {
     private DetalleBoletaDTO mapDetalleToDTO(DetalleBoleta detalle) {
         DetalleBoletaDTO dto = new DetalleBoletaDTO();
 
-        // Acomodamos a tu DTO: idProducto, nombreProducto, precioUnitario, subtotal, cantidad
+        // Acomodamos a tu DTO: idProducto, nombreProducto, precioUnitario, subtotal,
+        // cantidad
         if (detalle.getProducto() != null) {
             dto.setIdProducto(detalle.getProducto().getId());
             dto.setProductoNombre(detalle.getProducto().getNombre());
@@ -131,16 +129,28 @@ public class BoletaRestController {
         dto.setIva(boleta.getIva());
         dto.setMedioPago(boleta.getMedioPago());
 
-        // cliente puede ser null en casos raros — prevenir NPE
-        dto.setClienteId(boleta.getCliente() != null ? boleta.getCliente().getId() : null);
+        // ========================
+        // MAPEAR CLIENTE COMPLETO
+        // ========================
+        if (boleta.getCliente() != null) {
+            ClienteSimpleDTO clienteDTO = new ClienteSimpleDTO();
+            clienteDTO.setId(boleta.getCliente().getId());
+            clienteDTO.setNombre(boleta.getCliente().getNombre());
+            clienteDTO.setApellido(boleta.getCliente().getApellido());
+            dto.setCliente(clienteDTO);
+        } else {
+            dto.setCliente(null);
+        }
 
+        // ========================
+        // DETALLES
+        // ========================
         dto.setDetalles(
                 boleta.getDetalles() == null
                         ? List.of()
                         : boleta.getDetalles().stream()
-                          .map(this::mapDetalleToDTO)
-                          .collect(Collectors.toList())
-        );
+                                .map(this::mapDetalleToDTO)
+                                .collect(Collectors.toList()));
 
         return dto;
     }
